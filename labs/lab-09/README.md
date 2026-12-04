@@ -81,6 +81,13 @@ solve; the full residual estimator of Lab 8 also includes a volume term.
    $|u-u_h|_1<0.08$. Report the DoFs, the measured seminorm error, and $K$
    on that mesh. Which refinement rule reaches this accuracy with fewer DoFs?
 
+```{figure} ../assets/lab-09/adaptive-poisson.png
+:alt: The scalar solution is largest near the middle of the right edge, where the quadrilateral mesh is most refined.
+
+Scalar Poisson solution $u_h$ for $m=8$ on the Dörfler mesh after three
+refinements. Colour shows $u_h$ and the edges show the 55 active cells.
+```
+
 **The circular inclusion in step-6.** Run the supplied parameter file for
 the unit disk with $Q_2$ elements, $f=1$, and homogeneous Dirichlet data.
 The expression `if(x*x+y*y<0.25,20,1)` sets $a=20$ inside the disk of
@@ -148,6 +155,13 @@ reproduce $x$ on the first mesh. Expect $\|u-u_h\|_0<10^{-10}$ and
 $|u-u_h|_1<10^{-6}$. The seminorm tolerance allows for the numerical
 derivatives of the parsed exact solution.
 
+```{figure} ../assets/lab-09/vector-poisson.png
+:alt: The first component of the vector solution increases from zero on the left to one on the right, with the original four-by-four mesh visible.
+
+First component of the vector Poisson solution on the original mesh.
+Select the second component in ParaView to check that it has the same field.
+```
+
 ## 3. Linear elasticity couples the components (60 minutes)
 
 Keep the element, constraints, and load assembly from Exercise 2. For displacement
@@ -189,6 +203,14 @@ Check both error norms against the tolerances of Exercise 2. Repeat with
 $\lambda=2$ and $\mu=1$, updating the traction to preserve the same exact
 displacement. Report which traction component changes and identify its
 source in the constitutive law.
+
+```{figure} ../assets/lab-09/elasticity.png
+:alt: The elastic mesh tilts upward from left to right, and displacement magnitude increases toward the right edge.
+
+Elastic displacement for $\mu=\lambda=1$. Colour shows $|u_h|$. The displayed
+mesh uses `Warp By Vector` with scale factor $0.25$, so a point $x$ is shown
+at $x+0.25u_h(x)$.
+```
 
 ### Extensions for home
 
