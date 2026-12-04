@@ -28,6 +28,7 @@ set(NMPDE_DEALII_LAB_TARGETS
   lab-06
   lab-07
   lab-08
+  lab-09
 )
 
 if(NMPDE_BUILD_LABS)
@@ -41,7 +42,7 @@ if(NMPDE_BUILD_LABS AND NMPDE_BUILD_DEALII_LABS)
       add_executable(${lab} "labs/lab-04/step-3-starter.cc")
     elseif(lab STREQUAL "lab-05")
       add_executable(${lab} "labs/lab-05/interpolation-starter.cc")
-    elseif(lab MATCHES "^lab-0[678]$")
+    elseif(lab MATCHES "^lab-0[6-9]$")
       add_executable(${lab} "labs/${lab}/poisson-starter.cc")
     else()
       add_executable(${lab} "labs/${lab}/${lab}.cc")

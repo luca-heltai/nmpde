@@ -1,0 +1,21 @@
+# deal.II step-6: a circular inclusion in the unit disk.
+subsection Poisson
+  set Domain                 = disk
+  set Finite element degree  = 2
+  set Cell quadrature points = 3
+  set Linear solver          = cg-ssor
+  set Diffusion coefficient  = if(x*x+y*y<0.25,20,1)
+  set Right hand side        = 1
+  # This expression supplies the homogeneous Dirichlet trace.
+  set Exact solution         = 0
+  set Mixed boundary         = false
+  set Initial refinement     = 1
+  set Number of cycles       = 8
+  # The tutorial uses gradient jumps and marks 30% / 3% of the cells.
+  set Kelly indicator        = gradient
+  set Refinement             = step-6
+end
+
+subsection Convergence table
+  set Enable computation of the errors = false
+end

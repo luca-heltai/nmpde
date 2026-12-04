@@ -28,3 +28,6 @@ locally refined meshes, then compares two marking rules using the cell residual.
 [Laboratory 8 — Boundary integrals, flux jumps, and residual estimation](lab-08-faces.md)
 extends the adaptive Poisson solver with Neumann data, integrates jumps across
 faces and subfaces, and assembles the residual estimator with `MeshWorker::mesh_loop`.
+[Laboratory 9 — From adaptive Poisson to linear elasticity](lab-09-elasticity.md)
+uses Kelly indicators and Dörfler marking to compare meshes at a prescribed
+error, then assembles a vector-valued elasticity problem and checks its boundary traction.

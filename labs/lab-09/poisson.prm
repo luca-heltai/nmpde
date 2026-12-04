@@ -1,0 +1,38 @@
+# Lab 9, first experiment. The exact solution belongs to Q1.
+subsection Poisson
+  # a(x,y) in -div(a grad u) = f. The step-6 disk uses if(x*x+y*y<0.25,20,1).
+  set Diffusion coefficient    = 1
+  # flux weights the gradient jump by a; gradient uses the step-6 indicator.
+  set Kelly indicator          = flux
+  set Exact solution           = x*(1+y)
+  set Right hand side          = 0
+  set Mixed boundary           = true
+  set Neumann data             = 1+y
+  set Initial refinement       = 2
+  set Number of cycles         = 4
+  set Refinement               = dorfler
+  # Stop before marking when the global L2 norm of the Kelly indicators
+  # reaches this tolerance. The first experiment should stop on its initial mesh.
+  set Kelly stopping tolerance = 1e-12
+end
+
+subsection Dorfler marking
+  # Fractions refer to the selected norm of the cell indicators.
+  # L2 gives the Lecture 9 criterion: theta = 0.8 targets 64% of sum(eta_T^2).
+  # L1 uses the sum of the unsquared Kelly indicators.
+  set Norm                = L2
+  set Refinement fraction = 0.8
+  # Both fractions are in [0,1] and their sum must be at most one.
+  set Coarsening fraction = 0
+  # 0 leaves the mesh size unrestricted. A positive value is a target
+  # used by deal.II to adjust marking; mesh balancing can exceed it.
+  set Maximum active cells = 0
+end
+
+subsection Convergence table
+  set Extra columns                   = cells, dofs
+  set List of error norms to compute  = L2_norm, H1_seminorm
+  set Error precision                 = 6
+  set Rate key                        =
+  set Rate mode                       = none
+end
