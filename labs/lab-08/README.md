@@ -128,8 +128,7 @@ The jump integrals become nonzero when you complete TODO 2.
 
 ## Exercise 3 — The face contributions complete the residual estimator
 
-In the notation of [Lecture 8](../lectures/lecture-08.md), the mixed
-problem adds a Neumann residual on the boundary. Let $F$ denote a
+The mixed problem adds a Neumann residual on the boundary. Let $F$ denote a
 physical integration segment, with $h_F$ its length. On a
 coarse–fine interface, each half is a separate $F$. With
 $h_T=\operatorname{diam}T$, the indicator is
@@ -143,6 +142,11 @@ h_T^2\|f+\Delta u_h\|_{0,T}^2
 \qquad
 \eta=\Big(\sum_T e_T^2\Big)^{1/2}.
 $$
+
+Here $e_T^2$ accumulates squared residual norms. In
+[Lecture 8](../lectures/lecture-08.md), $\eta_T$ adds the weighted norms
+before squaring. In both conventions each interior segment contributes to
+two cells and carries a factor $1/2$ in the local formula.
 
 The sets $\mathcal F_T^i$ and $\mathcal F_T^N$ contain the interior
 and Neumann segments of $\partial T$. The cell formula already in

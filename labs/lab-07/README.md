@@ -159,7 +159,7 @@ m_T=\sqrt{q_T}=\|f\|_{0,T},\qquad
 e_{T,\mathrm{cell}}=h_Tm_T,\qquad h_T=\operatorname{diam}T.
 $$
 
-Here $e_{T,\mathrm{cell}}$ is the cell part of $e_T$ from
+Here $e_{T,\mathrm{cell}}$ is the cell term of $\eta_T$ from
 [Lecture 8](../lectures/lecture-08.md). This exercise omits the
 flux-jump part, so the global reliability result for the full residual
 estimator does not apply to this indicator alone.

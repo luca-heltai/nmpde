@@ -421,13 +421,19 @@ $$
 For each cell define
 $c_T(v)=\max\bigl(\{|v|_{1,\omega_T}\}\cup
 \{|v|_{1,\omega_F}:F\in\mathcal F_T^i\}\bigr)$.
-Inserting the interpolation bounds into Step 2 yields
+Group the weighted residual norms on each cell into the local indicator
 
-$$
-|R(v)|\leq C\sum_{T\in\mathcal T_h}c_T(v)\left(
-h_T\|r_T\|_{0,T}
-+\frac12\sum_{F\in\mathcal F_T^i}h_F^{1/2}\|j_F\|_{0,F}\right).
-$$
+```{math}
+:label: eq:lecture-08-estimator
+\eta_T=h_T\|r_T\|_{0,T}
++\frac12\sum_{F\in\mathcal F_T^i}h_F^{1/2}\|j_F\|_{0,F},
+\qquad
+\eta=\left(\sum_{T\in\mathcal T_h}\eta_T^2\right)^{1/2}.
+```
+
+Each interior edge contributes half its weighted jump norm to each of its two
+cells. Inserting the interpolation bounds into Step 2 gives
+$|R(v)|\leq C\sum_{T\in\mathcal T_h}\eta_T c_T(v)$.
 
 **Step 4. Bound the patch overlap and take the supremum.**
 Bounding each squared maximum by the sum of its squared terms gives
@@ -447,56 +453,23 @@ to a uniformly bounded number of edge patches, since
 $\omega_F=\omega_{T(F)}$ and at most three edges can select the same
 triangle $T(F)$.
 
-Use weighted Cauchy–Schwarz in the parenthesis of Step 3, with weight $1$
-for the cell term and $1/2$ for each edge term. The sum of the weights is
-uniformly bounded because a triangle has at most three interior edges.
-Cauchy–Schwarz over the cells and the overlap bound then give
+Cauchy–Schwarz over the cells now gives
 
 $$
-|R(v)|\leq C |v|_1
-\left[
-\sum_{T\in\mathcal T_h}\left(
-h_T^2\|r_T\|_{0,T}^2
-+\frac12\sum_{F\in\mathcal F_T^i} h_F\|j_F\|_{0,F}^2
-\right)
-\right]^{1/2}.
+|R(v)|\leq C
+\left(\sum_{T\in\mathcal T_h}\eta_T^2\right)^{1/2}
+\left(\sum_{T\in\mathcal T_h}c_T(v)^2\right)^{1/2}
+\leq C\eta\,|v|_1 .
 $$
 
-Since $|v|_1\leq\|v\|_1$, taking the supremum in the definition of
-$\|R\|_{-1}$ yields the bound
+Since $|v|_1\leq\|v\|_1$, taking the supremum yields
 
 ```{math}
 :label: eq:lecture-08-dual-residual-bound
-\|R\|_{-1}\leq C
-\left[
-\sum_{T\in\mathcal T_h} h_T^2\|r_T\|_{0,T}^2
-+\sum_{F\in\mathcal F_h^i} h_F\|j_F\|_{0,F}^2
-\right]^{1/2}.
+\|R\|_{-1}\leq C\eta .
 ```
 
-Here each interior edge is counted once. The constant depends on the
-shape-regularity bound and is independent of the mesh sizes and the data.
-
-## 5. The dual residual bound defines the local indicator and global estimator
-
-The right-hand side of {eq}`eq:lecture-08-dual-residual-bound` uses only
-$f$, $u_h$ and the mesh. The interpolation bounds give the weights
-$h_T$ and $h_F^{1/2}$ before squaring. Assign the cell contribution to its
-cell and half of each squared jump contribution to each adjacent cell.
-This defines the local indicator $e_T$ and the global estimator $\eta$.
-
-```{math}
-:label: eq:lecture-08-estimator
-e_T^2=h_T^2\|r_T\|_{0,T}^2
-+\frac12\sum_{F\in\mathcal F_T^i}h_F\|j_F\|_{0,F}^2,
-\qquad
-\eta=\left(\sum_{T\in\mathcal T_h}e_T^2\right)^{1/2},
-\qquad e_T\geq 0.
-```
-
-Every interior edge belongs to exactly two cells, so $\eta$ is the square
-root in {eq}`eq:lecture-08-dual-residual-bound` and $\|R\|_{-1}\leq C\eta$.
-The individual $e_T$ can guide local refinement.
+## 5. The global estimator bounds the energy error
 
 ```{prf:theorem} Global reliability for the conforming Poisson estimator
 :label: thm:lecture-08-reliability
@@ -537,7 +510,7 @@ polynomial, sufficiently accurate quadrature evaluates them exactly.
    determine $J_hv|_T$.
 4. **A resolved linear system still has a residual estimator.** On a uniform
    square grid split into triangles, take $f=1$ and $P_1$ elements. Show that
-   the cell part of $e_T^2$ is $h_T^2|T|$, regardless of the algebraic
+   the cell term of $\eta_T$ is $h_T|T|^{1/2}$, regardless of the algebraic
    solver tolerance. Explain why this does not contradict $R(v_h)=0$.
 5. **The normal jump is necessary.** Consider two triangles sharing a
    horizontal edge. Let a continuous piecewise affine function be zero in
@@ -545,9 +518,10 @@ polynomial, sufficiently accurate quadrature evaluates them exactly.
    two outward normal derivatives on the common edge and $j_F$. Its broken
    Laplacian vanishes in both cells. This is a local example; no homogeneous
    exterior boundary condition is imposed on this two-cell patch.
-6. **Face bookkeeping.** Verify that $\sum_T e_T^2$ equals the sum inside
-   the square root in {eq}`eq:lecture-08-dual-residual-bound`. Explain the
-   factor $1/2$ in the definition of $e_T$.
+6. **Face bookkeeping.** Suppose $r_T=0$ and exactly two interior edges of
+   $T$ have nonzero weighted jump norms $a$ and $b$. Compute $\eta_T^2$.
+   Identify the mixed term and explain how the factor $1/2$ in
+   {eq}`eq:lecture-08-estimator` follows from the residual identity in Step 2.
 
 The next theoretical lecture will study the reverse direction: control of
 an indicator by the energy error on a patch, with a data-oscillation term.
