@@ -36,6 +36,7 @@ project:
         - file: laboratories/lab-07-adaptivity.md
         - file: laboratories/lab-08-faces.md
         - file: laboratories/lab-09-elasticity.md
+        - file: laboratories/lab-10.md
     - file: projects.md
 
 site:

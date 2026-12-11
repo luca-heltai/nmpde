@@ -8,7 +8,7 @@ the same boundary partition for an elastic solid. The unknown acquires
 two displacement components, and the prescribed load on the right becomes
 a traction vector.
 
-## 1. Kelly indicators guide refinement of the Poisson mesh (25 minutes)
+## 1. Kelly indicators guide refinement of the Poisson mesh
 
 From the repository root, build the starter in the course environment.
 Keep one directory per experiment so each run has its own error output and
@@ -108,7 +108,7 @@ at each face quadrature point. On a face separating two materials, a true
 flux jump requires the two one-sided values of $a\nabla u_h\cdot n$.
 See the [deal.II step-6 source](https://github.com/dealii/dealii/blob/v9.7.1/examples/step-6/step-6.cc).
 
-## 2. Two Poisson components share one finite element system (35 minutes)
+## 2. Two Poisson components share one finite element system
 
 Edit `labs/lab-09/poisson-starter.cc` in your own checkout.
 The scalar runs above are complete. For this checkpoint solve two uncoupled
@@ -162,7 +162,7 @@ First component of the vector Poisson solution on the original mesh.
 Select the second component in ParaView to check that it has the same field.
 ```
 
-## 3. Linear elasticity couples the components (60 minutes)
+## 3. Linear elasticity couples the components
 
 Keep the element, constraints, and load assembly from Exercise 2. For displacement
 $u$, define $\varepsilon(u)=(\nabla u+\nabla u^{T})/2$ and

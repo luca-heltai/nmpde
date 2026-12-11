@@ -1,0 +1,4 @@
+set Cycles = 3
+set Exact velocity and pressure = sin(pi*x)^2*sin(2*pi*y); -sin(2*pi*x)*sin(pi*y)^2; x^2+y^2-2/3
+# Starter load for vector Poisson at unit viscosity.
+set Velocity load = 2*pi^2*(1-2*cos(2*pi*x))*sin(2*pi*y); -2*pi^2*(1-2*cos(2*pi*y))*sin(2*pi*x)

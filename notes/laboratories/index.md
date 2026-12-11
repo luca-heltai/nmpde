@@ -31,3 +31,6 @@ faces and subfaces, and assembles the residual estimator with `MeshWorker::mesh_
 [Laboratory 9 — From adaptive Poisson to linear elasticity](lab-09-elasticity.md)
 uses Kelly indicators and Dörfler marking to compare meshes at a prescribed
 error, then assembles a vector-valued elasticity problem and checks its boundary traction.
+[Laboratory 10 — Taylor–Hood elements for Stokes flow](lab-10.md)
+uses velocity and pressure extractors to assemble the mixed system and checks
+the two fields with a patch test and a refinement study.
