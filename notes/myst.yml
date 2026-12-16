@@ -25,6 +25,7 @@ project:
         - file: lectures/lecture-08.md
         - file: lectures/lecture-09.md
         - file: lectures/lecture-10.md
+        - file: lectures/lecture-11.md
     - file: laboratories/index.md
       children:
         - file: laboratories/lab-01.md
