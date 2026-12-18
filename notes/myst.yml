@@ -38,6 +38,7 @@ project:
         - file: laboratories/lab-08-faces.md
         - file: laboratories/lab-09-elasticity.md
         - file: laboratories/lab-10.md
+        - file: laboratories/lab-11.md
     - file: projects.md
 
 site:

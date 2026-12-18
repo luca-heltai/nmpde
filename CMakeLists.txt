@@ -30,6 +30,7 @@ set(NMPDE_DEALII_LAB_TARGETS
   lab-08
   lab-09
   lab-10
+  lab-11
 )
 
 if(NMPDE_BUILD_LABS)

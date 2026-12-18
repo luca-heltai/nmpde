@@ -1,0 +1,3 @@
+# Run all four pairs on N = 4, 8, ..., Maximum cells.
+set Maximum cells = 64
+set Print matrices on four cells = false

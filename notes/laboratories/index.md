@@ -34,3 +34,7 @@ error, then assembles a vector-valued elasticity problem and checks its boundary
 [Laboratory 10 — Taylor–Hood elements for Stokes flow](lab-10.md)
 uses velocity and pressure extractors to assemble the mixed system and checks
 the two fields with a patch test and a refinement study.
+[Laboratory 11 — Stability of mixed finite elements in one dimension](lab-11.md)
+compares four finite element pairs for the mixed Laplacian. It measures the
+inf–sup constant and coercivity on the discrete kernel, then relates both
+to the errors in the flux and pressure.
